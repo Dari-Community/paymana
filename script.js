@@ -476,6 +476,14 @@
     btn.addEventListener('click', install);
     $('#banner-install').addEventListener('click', install);
     $('#banner-later').addEventListener('click', () => hideBanner(true));
+    // GitHub Pages serves .mobileconfig as octet-stream; hand Safari a blob with the right type so iOS offers to install it.
+    $('#profile-btn').addEventListener('click', async e => {
+      e.preventDefault();
+      try {
+        const buf = await (await fetch('paymana.mobileconfig', { cache: 'no-store' })).arrayBuffer();
+        location.href = URL.createObjectURL(new Blob([buf], { type: 'application/x-apple-aspen-config' }));
+      } catch (err) { location.href = 'paymana.mobileconfig'; }
+    });
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault(); deferredPrompt = e; btn.hidden = false; showBanner();
     });
