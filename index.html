@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>پیمانه — تبدیل واحدهای محلی افغانستان</title>
+  <meta name="description" content="تبدیل واحدهای محلی افغانستان (سیر، من، خروار، جریب، بسوه، گز) به کیلوگرام، متر و هکتار؛ دری و پشتو.">
+  <meta name="theme-color" content="#0F2557">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2557'/%3E%3Crect x='8' y='34' width='48' height='16' rx='3' fill='%23E8A317'/%3E%3Cg stroke='%230F2557' stroke-width='2.5'%3E%3Cpath d='M16 34v9M24 34v5M32 34v9M40 34v5M48 34v9'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <div class="lang" role="group" aria-label="زبان">
+        <button type="button" data-lang="fa" aria-pressed="true">دری</button>
+        <button type="button" data-lang="ps" aria-pressed="false">پښتو</button>
+      </div>
+    </div>
+    <h1 data-i18n="title">پیمانه</h1>
+    <p class="lead" data-i18n="lead">واحدهای قدیمی افغانستان، مثل سیر، جریب و خروار را به واحدهای امروزی تبدیل کنید.</p>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="noscript">برای استفاده از این ابزار، جاوااسکریپت را فعال کنید.</p></noscript>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-weight" data-cat="weight" aria-controls="panel" aria-selected="true" data-i18n="catWeight">وزن</button>
+    <button type="button" role="tab" id="tab-area" data-cat="area" aria-controls="panel" aria-selected="false" tabindex="-1" data-i18n="catArea">زمین</button>
+    <button type="button" role="tab" id="tab-length" data-cat="length" aria-controls="panel" aria-selected="false" tabindex="-1" data-i18n="catLength">طول</button>
+  </div>
+
+  <section class="card" id="panel" role="tabpanel">
+    <div class="entry">
+      <div class="field grow">
+        <label for="value" data-i18n="valueLabel"></label>
+        <div class="input-wrap big">
+          <input id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="۱">
+        </div>
+      </div>
+      <div class="field">
+        <label for="unit" data-i18n="fromLabel"></label>
+        <div class="input-wrap">
+          <select id="unit"></select>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" data-i18n="tapHint"></p>
+
+    <div id="results" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="copy" data-i18n="copy"></button>
+    </div>
+  </section>
+
+  <details class="settings">
+    <summary data-i18n="setTitle"></summary>
+    <p class="hint" data-i18n="setHint"></p>
+    <div id="edit-list" class="edit-list"></div>
+    <button type="button" class="btn ghost" id="reset-values" data-i18n="resetValues"></button>
+  </details>
+
+  <details class="notes">
+    <summary data-i18n="notesTitle"></summary>
+    <ul id="notes-list"></ul>
+  </details>
+</main>
+
+<footer class="foot">
+  <p><a href="https://github.com/Dari-Community" rel="noopener" data-i18n="footer"></a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
