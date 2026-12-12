@@ -397,3 +397,32 @@ button, input, select { touch-action: manipulation; }
 }
 @media (max-width: 380px) { .brand-text { display: none; } }
 @media print { .install, .sheet-backdrop, .notice svg { display: none !important; } }
+
+/* ---------- Install banner & Safari share arrow ---------- */
+.install-banner {
+  position: fixed; z-index: 40; inset-inline: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  max-width: 560px; margin-inline: auto;
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 16px; background: var(--lapis-900); color: #F3F5FA;
+  box-shadow: 0 10px 30px rgba(8, 12, 30, .35);
+}
+.install-banner img { flex: none; border-radius: 10px; }
+.install-banner p { flex: 1; margin: 0; font-size: .86rem; line-height: 1.6; }
+.install-banner .btn { min-height: 40px; padding-inline: 16px; background: var(--saffron); color: var(--lapis-900); border-color: var(--saffron); }
+.banner-x { border: 0; background: none; color: #C9D2EE; font: inherit; font-size: .8rem; cursor: pointer; padding: 4px; }
+.share-arrow {
+  position: fixed; z-index: 60; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: var(--saffron); font-weight: 700; font-size: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.6);
+  animation: nudge 1s ease-in-out infinite; pointer-events: none;
+}
+.share-arrow span { background: var(--lapis-900); color: #fff; padding: 4px 12px; border-radius: 999px; text-shadow: none; }
+.share-arrow.top { top: 8px; bottom: auto; left: auto; right: 70px; transform: none; flex-direction: column-reverse; }
+.share-arrow.top svg { transform: rotate(180deg); }
+@keyframes nudge { 50% { translate: 0 6px; } }
+.share-arrow.top { animation-name: nudgeUp; }
+@keyframes nudgeUp { 50% { translate: 0 -6px; } }
+.sheet { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.profile-opt { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.profile-opt .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; width: 100%; }

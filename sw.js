@@ -1,9 +1,9 @@
 /* پیمانه — service worker: keeps the app working with no internet. Bump VERSION on every release. */
-const VERSION = 'paymana-v2';
+const VERSION = 'paymana-v3';
 const CORE = [
   './', './index.html', './style.css', './script.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/dari-community.png'
+  './icons/apple-touch-icon.png', './icons/apple-touch-icon-167.png', './icons/apple-touch-icon-152.png', './icons/dari-community.png'
 ];
 
 self.addEventListener('install', e => {

@@ -44,13 +44,19 @@
   // ---------- متن‌ها ----------
   const I18N = {
     fa: {
-      noticeTitle: 'توجه: اندازهٔ «سیر» در هر ولایت فرق دارد',
-      noticeBody: 'اندازه‌های این صفحه، به‌خصوص سیر، بر پایهٔ واحدهای کابل است و در ولایت‌های دیگر یکسان نیست. این‌ها واحدهای محلی‌اند و ممکن است فرق کنند؛ جامعهٔ دری مسئولیت اشتباه در اندازه‌ها را به عهده نمی‌گیرد.',
+      noticeTitle: 'توجه: اندازهٔ واحدهای محلی در هر ولایت فرق دارد',
+      noticeBody: 'همهٔ واحدهای سنتی این صفحه (سیر، من، خروار، چارک، پاو، خورد، مثقال، توله، نخود، جریب، بسوه، بسواسه، گز و گره) بر پایهٔ اندازه‌های کابل است و در ولایت‌های دیگر یکسان نیست. این‌ها واحدهای محلی‌اند و ممکن است فرق کنند؛ جامعهٔ دری مسئولیت اشتباه در اندازه‌ها را به عهده نمی‌گیرد.',
       install: 'دانلود',
       installTitle: 'نصب پیمانه روی صفحهٔ اصلی',
       installOffline: 'بعد از نصب، پیمانه بدون انترنت هم کار می‌کند.',
       installed: 'پیمانه نصب شد',
       close: 'بستن',
+      profileHint: 'راه دوم (بدون منوی اشتراک‌گذاری): یک پروفایل کوچک دانلود کنید، بعد در Settings روی «Profile Downloaded» بزنید و Install کنید. آیکن پیمانه خودش به صفحهٔ اصلی اضافه می‌شود. این پروفایل فقط یک میان‌بر می‌سازد و هیچ تنظیمی را تغییر نمی‌دهد.',
+      profileBtn: 'نصب با پروفایل',
+      bannerText: 'پیمانه را روی صفحهٔ اصلی نصب کنید؛ بدون انترنت هم کار می‌کند.',
+      bannerBtn: 'نصب',
+      later: 'بعداً',
+      shareHere: 'دکمهٔ اشتراک‌گذاری اینجاست',
       stepsIOS: ['در سفاری، دکمهٔ «اشتراک‌گذاری» (مربع با تیر رو به بالا) را بزنید.', 'گزینهٔ «Add to Home Screen» را انتخاب کنید.', 'در بالا «Add» را بزنید.'],
       stepsIOSOther: ['این صفحه را در سفاری باز کنید؛ در آیفون فقط سفاری می‌تواند برنامه را نصب کند.', 'دکمهٔ «اشتراک‌گذاری» را بزنید و «Add to Home Screen» را انتخاب کنید.'],
       stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
@@ -64,7 +70,7 @@
       fromLabel: 'از واحد',
       tapHint: 'روی هر سطر بزنید تا همان واحد، واحد اصلی شود.',
       grpModern: 'واحدهای امروزی',
-      grpTrad: 'واحدهای سنتی',
+      grpTrad: 'واحدهای سنتی (اندازهٔ کابل)',
       empty: 'یک مقدار بنویسید تا معادل‌ها نمایش داده شود.',
       copy: 'کاپی نتیجه',
       copied: 'کاپی شد',
@@ -84,20 +90,26 @@
       footer: 'ساخته‌شده توسط جامعهٔ دری',
       u_g: 'گرام', u_kg: 'کیلوگرام', u_ton: 'تن',
       u_nakhud: 'نخود', u_misqal: 'مثقال', u_tola: 'توله', u_khurd: 'خورد', u_pao: 'پاو',
-      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر (کابلی)', u_kharwar: 'خروار',
+      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر', u_kharwar: 'خروار',
       u_m2: 'متر مربع', u_ha: 'هکتار', u_acre: 'ایکر', u_biswasa: 'بسواسه', u_biswa: 'بسوه', u_jerib: 'جریب',
       u_cm: 'سانتی‌متر', u_m: 'متر', u_km: 'کیلومتر', u_inch: 'انچ', u_foot: 'فوت',
       u_girah: 'گره', u_gazMimar: 'گز معمار', u_gaz: 'گز (کابلی)'
     },
 
     ps: {
-      noticeTitle: 'پام وکړئ: د «سیر» اندازه په هر ولایت کې توپیر لري',
-      noticeBody: 'په دې پاڼه کې اندازې، په ځانګړي ډول سیر، د کابل د واحدونو پر بنسټ دي او په نورو ولایتونو کې یو شان نه دي. دا محلي واحدونه دي او ښايي توپیر ولري؛ دري کمیونټي د اندازو د تېروتنې مسؤلیت نه مني.',
+      noticeTitle: 'پام وکړئ: د محلي واحدونو اندازه په هر ولایت کې توپیر لري',
+      noticeBody: 'په دې پاڼه کې ټول دودیز واحدونه (سیر، من، خروار، چارک، پاو، خورد، مثقال، توله، نخود، جریب، بسوه، بسواسه، ګز او ګره) د کابل د اندازو پر بنسټ دي او په نورو ولایتونو کې یو شان نه دي. دا محلي واحدونه دي او ښايي توپیر ولري؛ دري کمیونټي د اندازو د تېروتنې مسؤلیت نه مني.',
       install: 'ډاونلوډ',
       installTitle: 'پیمانه په کور پاڼه (Home Screen) کې نصب کړئ',
       installOffline: 'له نصب وروسته، پیمانه پرته له انټرنېټه هم کار کوي.',
       installed: 'پیمانه نصب شوه',
       close: 'بندول',
+      profileHint: 'دویمه لاره (پرته له Share مینو): یو کوچنی پروفایل ډاونلوډ کړئ، بیا په Settings کې «Profile Downloaded» کېکاږئ او Install یې کړئ. د پیمانه آیکن پخپله کور پاڼې ته ورزیاتېږي. دا پروفایل یوازې یو شارټ‌کټ جوړوي او هیڅ تنظیم نه بدلوي.',
+      profileBtn: 'د پروفایل له لارې نصب',
+      bannerText: 'پیمانه په کور پاڼه کې نصب کړئ؛ پرته له انټرنېټه هم کار کوي.',
+      bannerBtn: 'نصب',
+      later: 'وروسته',
+      shareHere: 'د Share تڼۍ دلته ده',
       stepsIOS: ['په سفاري کې د «Share» تڼۍ (مربع د پورته غشي سره) کېکاږئ.', '«Add to Home Screen» وټاکئ.', 'په سر کې «Add» کېکاږئ.'],
       stepsIOSOther: ['دا پاڼه په سفاري کې پرانیزئ؛ په آیفون کې یوازې سفاري کولی شي نصب یې کړي.', 'د «Share» تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.'],
       stepsOther: ['د براوزر مینو (⋮) پرانیزئ.', '«Install app» یا «Add to Home screen» وټاکئ.'],
@@ -111,7 +123,7 @@
       fromLabel: 'له واحد څخه',
       tapHint: 'پر هر قطار کېکاږئ چې هماغه واحد اصلي واحد شي.',
       grpModern: 'نننی واحدونه',
-      grpTrad: 'دودیز واحدونه',
+      grpTrad: 'دودیز واحدونه (د کابل اندازه)',
       empty: 'یوه اندازه ولیکئ چې معادلونه وښودل شي.',
       copy: 'پایله کاپي کړئ',
       copied: 'کاپي شو',
@@ -131,7 +143,7 @@
       footer: 'د دري ټولنې له خوا جوړ شوی',
       u_g: 'ګرام', u_kg: 'کیلوګرام', u_ton: 'ټن',
       u_nakhud: 'نخود', u_misqal: 'مثقال', u_tola: 'توله', u_khurd: 'خورد', u_pao: 'پاو',
-      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر (کابلي)', u_kharwar: 'خروار',
+      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر', u_kharwar: 'خروار',
       u_m2: 'مربع متر', u_ha: 'هکتار', u_acre: 'ایکر', u_biswasa: 'بسواسه', u_biswa: 'بسوه', u_jerib: 'جریب',
       u_cm: 'سانتي‌متر', u_m: 'متر', u_km: 'کیلومتر', u_inch: 'انچ', u_foot: 'فوټ',
       u_girah: 'ګره', u_gazMimar: 'د معمار ګز', u_gaz: 'ګز (کابلي)'
@@ -409,10 +421,15 @@
   }
 
   // ---------- نصب (PWA) ----------
+  // Android/Chrome/Edge/Samsung: one tap opens the system install prompt.
+  // iPhone/iPad: Apple gives websites no install API, so we guide the user to Share → Add to Home Screen,
+  // with an arrow pointing at Safari's Share button.
+  const BANNER_KEY = 'dari-paymana:banner';
   let deferredPrompt = null;
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\//i.test(navigator.userAgent);
+  const isIPad = () => /ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\/|fban|fbav|instagram/i.test(navigator.userAgent);
 
   function showSheet() {
     const steps = isIOS() ? (isIOSSafari() ? 'stepsIOS' : 'stepsIOSOther') : 'stepsOther';
@@ -420,32 +437,62 @@
     I18N[state.lang][steps].forEach(txt => { const li = document.createElement('li'); li.textContent = txt; ol.append(li); });
     $('#install-sheet').hidden = false;
     $('#sheet-close').focus();
+    if (isIOSSafari()) {
+      const arrow = $('#share-arrow');
+      arrow.querySelector('span').textContent = t('shareHere');
+      arrow.classList.toggle('top', isIPad());
+      arrow.hidden = false;
+    }
+    $('#profile-opt').hidden = !isIOS();
   }
 
+  function hideSheet() { $('#install-sheet').hidden = true; $('#share-arrow').hidden = true; }
+
   async function install() {
+    hideBanner(false);
     if (deferredPrompt) {
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch (e) { /* ignore */ }
-      deferredPrompt = null;
+      const p = deferredPrompt; deferredPrompt = null;
+      p.prompt();
+      try { await p.userChoice; } catch (e) { /* ignore */ }
       return;
     }
     showSheet();
+  }
+
+  function showBanner() {
+    if (isStandalone()) return;
+    let until = 0; try { until = +localStorage.getItem(BANNER_KEY) || 0; } catch (e) {}
+    if (Date.now() < until) return;
+    $('#install-banner').hidden = false;
+  }
+  function hideBanner(snooze) {
+    $('#install-banner').hidden = true;
+    if (snooze) { try { localStorage.setItem(BANNER_KEY, String(Date.now() + 3 * 864e5)); } catch (e) {} }
   }
 
   function initPWA() {
     const btn = $('#install');
     if (!isStandalone()) btn.hidden = false;
     btn.addEventListener('click', install);
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; btn.hidden = false; });
-    window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.hidden = true; toast(t('installed')); });
-    $('#sheet-close').addEventListener('click', () => { $('#install-sheet').hidden = true; btn.focus(); });
-    $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') $('#install-sheet').hidden = true; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#install-sheet').hidden = true; });
+    $('#banner-install').addEventListener('click', install);
+    $('#banner-later').addEventListener('click', () => hideBanner(true));
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredPrompt = e; btn.hidden = false; showBanner();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null; btn.hidden = true; hideBanner(false); toast(t('installed'));
+    });
+    // iPhone has no install event, so offer the guide a moment after the page opens.
+    if (isIOS() && !isStandalone()) setTimeout(showBanner, 2500);
+    $('#sheet-close').addEventListener('click', () => { hideSheet(); btn.focus(); });
+    $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') hideSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSheet(); });
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
   }
 
+  // ---------- شروع ----------
   function init() {
     load();
 
