@@ -349,3 +349,51 @@ button, input, select { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ---------- Branding, install button, Kabul notice ---------- */
+.topbar { justify-content: space-between; align-items: center; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #F3F5FA; text-decoration: none; min-width: 0; }
+.brand img { width: 40px; height: 40px; flex: none; border-radius: 10px; background: #fff; padding: 3px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text b { font-size: .95rem; letter-spacing: .2px; white-space: nowrap; direction: ltr; }
+.brand-text small { font-size: .78rem; color: var(--saffron); }
+.top-actions { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.install {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: var(--saffron); color: var(--lapis-900);
+  font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer;
+}
+.install:hover { filter: brightness(1.06); }
+
+.notice {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 0 0 14px; padding: 12px 14px;
+  border: 1px solid #E8A317; border-inline-start-width: 5px; border-radius: var(--radius);
+  background: #FFF6E0; color: #5A3D00;
+}
+.notice svg { flex: none; margin-top: 3px; color: #B97800; }
+.notice p { margin: 0; font-size: .9rem; line-height: 1.8; }
+.notice .notice-title { font-weight: 700; font-size: .98rem; margin-bottom: 2px; }
+@media (prefers-color-scheme: dark) {
+  .notice { background: #2B2209; color: #F7DFA4; border-color: #B97800; }
+  .notice svg { color: #E8A317; }
+}
+
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(8, 12, 30, .55); }
+.sheet { width: 100%; max-width: 520px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 20px 20px 0 0; background: var(--surface); color: var(--ink); }
+.sheet h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--heading); }
+.sheet ol { margin: 0 0 8px; padding-inline-start: 22px; }
+.sheet li { margin-bottom: 6px; }
+.sheet .btn { width: 100%; margin-top: 10px; }
+
+@media (max-width: 600px) {
+  .brand img { width: 34px; height: 34px; }
+  .brand-text b { font-size: .85rem; }
+  .brand-text small { font-size: .72rem; }
+  .install { min-height: 40px; padding-inline: 11px; font-size: .85rem; }
+  .lang button { padding-inline: 12px; }
+  .notice p { font-size: .84rem; }
+}
+@media (max-width: 380px) { .brand-text { display: none; } }
+@media print { .install, .sheet-backdrop, .notice svg { display: none !important; } }

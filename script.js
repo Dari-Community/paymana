@@ -44,6 +44,16 @@
   // ---------- متن‌ها ----------
   const I18N = {
     fa: {
+      noticeTitle: 'توجه: اندازهٔ «سیر» در هر ولایت فرق دارد',
+      noticeBody: 'اندازه‌های این صفحه، به‌خصوص سیر، بر پایهٔ واحدهای کابل است و در ولایت‌های دیگر یکسان نیست. این‌ها واحدهای محلی‌اند و ممکن است فرق کنند؛ جامعهٔ دری مسئولیت اشتباه در اندازه‌ها را به عهده نمی‌گیرد.',
+      install: 'دانلود',
+      installTitle: 'نصب پیمانه روی صفحهٔ اصلی',
+      installOffline: 'بعد از نصب، پیمانه بدون انترنت هم کار می‌کند.',
+      installed: 'پیمانه نصب شد',
+      close: 'بستن',
+      stepsIOS: ['در سفاری، دکمهٔ «اشتراک‌گذاری» (مربع با تیر رو به بالا) را بزنید.', 'گزینهٔ «Add to Home Screen» را انتخاب کنید.', 'در بالا «Add» را بزنید.'],
+      stepsIOSOther: ['این صفحه را در سفاری باز کنید؛ در آیفون فقط سفاری می‌تواند برنامه را نصب کند.', 'دکمهٔ «اشتراک‌گذاری» را بزنید و «Add to Home Screen» را انتخاب کنید.'],
+      stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
       title: 'پیمانه',
       pageTitle: 'پیمانه — تبدیل واحدهای محلی افغانستان',
       desc: 'تبدیل واحدهای محلی افغانستان (سیر، من، خروار، جریب، بسوه، گز) به کیلوگرام، متر و هکتار؛ دری و پشتو.',
@@ -74,13 +84,23 @@
       footer: 'ساخته‌شده توسط جامعهٔ دری',
       u_g: 'گرام', u_kg: 'کیلوگرام', u_ton: 'تن',
       u_nakhud: 'نخود', u_misqal: 'مثقال', u_tola: 'توله', u_khurd: 'خورد', u_pao: 'پاو',
-      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر', u_kharwar: 'خروار',
+      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر (کابلی)', u_kharwar: 'خروار',
       u_m2: 'متر مربع', u_ha: 'هکتار', u_acre: 'ایکر', u_biswasa: 'بسواسه', u_biswa: 'بسوه', u_jerib: 'جریب',
       u_cm: 'سانتی‌متر', u_m: 'متر', u_km: 'کیلومتر', u_inch: 'انچ', u_foot: 'فوت',
       u_girah: 'گره', u_gazMimar: 'گز معمار', u_gaz: 'گز (کابلی)'
     },
 
     ps: {
+      noticeTitle: 'پام وکړئ: د «سیر» اندازه په هر ولایت کې توپیر لري',
+      noticeBody: 'په دې پاڼه کې اندازې، په ځانګړي ډول سیر، د کابل د واحدونو پر بنسټ دي او په نورو ولایتونو کې یو شان نه دي. دا محلي واحدونه دي او ښايي توپیر ولري؛ دري کمیونټي د اندازو د تېروتنې مسؤلیت نه مني.',
+      install: 'ډاونلوډ',
+      installTitle: 'پیمانه په کور پاڼه (Home Screen) کې نصب کړئ',
+      installOffline: 'له نصب وروسته، پیمانه پرته له انټرنېټه هم کار کوي.',
+      installed: 'پیمانه نصب شوه',
+      close: 'بندول',
+      stepsIOS: ['په سفاري کې د «Share» تڼۍ (مربع د پورته غشي سره) کېکاږئ.', '«Add to Home Screen» وټاکئ.', 'په سر کې «Add» کېکاږئ.'],
+      stepsIOSOther: ['دا پاڼه په سفاري کې پرانیزئ؛ په آیفون کې یوازې سفاري کولی شي نصب یې کړي.', 'د «Share» تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.'],
+      stepsOther: ['د براوزر مینو (⋮) پرانیزئ.', '«Install app» یا «Add to Home screen» وټاکئ.'],
       title: 'پیمانه',
       pageTitle: 'پیمانه — د افغانستان د محلي واحدونو اړول',
       desc: 'د افغانستان د محلي واحدونو (سیر، من، خروار، جریب، بسوه، ګز) کیلوګرام، متر او هکتار ته اړول؛ دري او پښتو.',
@@ -111,7 +131,7 @@
       footer: 'د دري ټولنې له خوا جوړ شوی',
       u_g: 'ګرام', u_kg: 'کیلوګرام', u_ton: 'ټن',
       u_nakhud: 'نخود', u_misqal: 'مثقال', u_tola: 'توله', u_khurd: 'خورد', u_pao: 'پاو',
-      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر', u_kharwar: 'خروار',
+      u_charak: 'چارک', u_man: 'من', u_seer: 'سیر (کابلي)', u_kharwar: 'خروار',
       u_m2: 'مربع متر', u_ha: 'هکتار', u_acre: 'ایکر', u_biswasa: 'بسواسه', u_biswa: 'بسوه', u_jerib: 'جریب',
       u_cm: 'سانتي‌متر', u_m: 'متر', u_km: 'کیلومتر', u_inch: 'انچ', u_foot: 'فوټ',
       u_girah: 'ګره', u_gazMimar: 'د معمار ګز', u_gaz: 'ګز (کابلي)'
@@ -388,7 +408,44 @@
     } catch (e) { /* کاپی ممکن نشد */ }
   }
 
-  // ---------- شروع ----------
+  // ---------- نصب (PWA) ----------
+  let deferredPrompt = null;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\//i.test(navigator.userAgent);
+
+  function showSheet() {
+    const steps = isIOS() ? (isIOSSafari() ? 'stepsIOS' : 'stepsIOSOther') : 'stepsOther';
+    const ol = $('#install-steps'); ol.textContent = '';
+    I18N[state.lang][steps].forEach(txt => { const li = document.createElement('li'); li.textContent = txt; ol.append(li); });
+    $('#install-sheet').hidden = false;
+    $('#sheet-close').focus();
+  }
+
+  async function install() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (e) { /* ignore */ }
+      deferredPrompt = null;
+      return;
+    }
+    showSheet();
+  }
+
+  function initPWA() {
+    const btn = $('#install');
+    if (!isStandalone()) btn.hidden = false;
+    btn.addEventListener('click', install);
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; btn.hidden = false; });
+    window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.hidden = true; toast(t('installed')); });
+    $('#sheet-close').addEventListener('click', () => { $('#install-sheet').hidden = true; btn.focus(); });
+    $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') $('#install-sheet').hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#install-sheet').hidden = true; });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  }
+
   function init() {
     load();
 
@@ -456,6 +513,7 @@
     });
 
     $('#copy').addEventListener('click', copy);
+    initPWA();
 
     setCat(state.cat);
     applyLang();
