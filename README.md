@@ -100,6 +100,6 @@ MIT
 
 ---
 
-ساخته‌شده با ❤️ توسط [جامعهٔ دری](https://github.com/Dari-Community)
+ساخته‌شده با ❤️ توسط [لعل کامیونیتی](https://github.com/Laal-Community)
 
 </div>

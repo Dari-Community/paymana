@@ -248,17 +248,17 @@
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
-			<string>https://dari-community.github.io/paymana/</string>
+			<string>https://laal-community.github.io/paymana/</string>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
 	<string>Adds the Paymana (پیمانه) icon to your Home Screen. It only adds a shortcut; it does not change any settings.</string>
 	<key>PayloadDisplayName</key>
-	<string>پیمانه — Dari Community</string>
+	<string>پیمانه — Laal Community</string>
 	<key>PayloadIdentifier</key>
 	<string>io.github.dari-community.paymana</string>
 	<key>PayloadOrganization</key>
-	<string>Dari Community</string>
+	<string>Laal Community</string>
 	<key>PayloadRemovalDisallowed</key>
 	<false/>
 	<key>PayloadType</key>

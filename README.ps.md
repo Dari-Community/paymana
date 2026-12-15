@@ -100,6 +100,6 @@ MIT
 
 ---
 
-د [دري ټولنې](https://github.com/Dari-Community) له خوا په ❤️ جوړ شوی
+د [لعل کمیونټي](https://github.com/Laal-Community) له خوا په ❤️ جوړ شوی
 
 </div>
