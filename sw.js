@@ -1,5 +1,5 @@
 /* پیمانه — service worker: keeps the app working with no internet. Bump VERSION on every release. */
-const VERSION = 'paymana-v4';
+const VERSION = 'paymana-v5';
 const CORE = [
   './', './index.html', './style.css', './script.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
