@@ -1,0 +1,77 @@
+name: Android APK for releases
+
+# Builds the Android APK and attaches it to the GitHub release (paymana-vX.Y.Z.apk, plus paymana.apk
+# behind the stable link releases/latest/download/paymana.apk).
+# With the PAYMANA_KEYSTORE_* repository secrets set, the APK is signed with the release key;
+# without them it is signed with the fixed debug key in android/app/paymana-debug.keystore.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach (e.g. v1.0.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      HAS_KEY: ${{ secrets.PAYMANA_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:android
+
+      - name: Release key from secrets
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PAYMANA_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PAYMANA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PAYMANA_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PAYMANA_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/paymana-release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/paymana-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > "$RUNNER_TEMP/keystore.properties"
+          echo "PAYMANA_KEYSTORE_PROPERTIES=$RUNNER_TEMP/keystore.properties" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        if: env.HAS_KEY == 'true'
+        working-directory: android
+        run: ./gradlew assembleRelease && cp app/build/outputs/apk/release/app-release.apk ../app.apk
+
+      - name: Build debug-key APK
+        if: env.HAS_KEY != 'true'
+        working-directory: android
+        run: ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../app.apk
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app.apk "paymana-${TAG}.apk"
+          cp app.apk paymana.apk
+          gh release upload "$TAG" "paymana-${TAG}.apk" paymana.apk --clobber

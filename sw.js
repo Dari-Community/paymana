@@ -1,7 +1,8 @@
 /* پیمانه — service worker: keeps the app working with no internet. Bump VERSION on every release. */
-const VERSION = 'paymana-v5';
+const VERSION = 'paymana-v6';
 const CORE = [
-  './', './index.html', './style.css', './script.js', './manifest.webmanifest',
+  './', './index.html', './privacy.html', './style.css', './units.js', './script.js', './manifest.webmanifest',
+  './fonts/fonts.css', './fonts/vazirmatn-arabic-wght-normal.woff2', './fonts/vazirmatn-latin-wght-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/apple-touch-icon-167.png', './icons/apple-touch-icon-152.png', './icons/laal-community.png'
 ];
@@ -33,8 +34,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Google Fonts and own files: cache first, refresh in the background.
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  // Own files: cache first, refresh in the background.
+  if (url.origin === location.origin) {
     e.respondWith(
       caches.match(req).then(hit => {
         const net = fetch(req).then(res => {

@@ -1,0 +1,26 @@
+{
+  "name": "paymana",
+  "version": "1.0.0",
+  "private": true,
+  "description": "پیمانه: Afghan local units to metric, in Persian and Pashto. Web app and Android app by Laal Community.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node --check units.js && node --check script.js && node --check sw.js",
+    "build": "node scripts/build-web.mjs",
+    "build:android": "node scripts/build-web.mjs && cap sync android",
+    "assets": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^9.2.0"
+  }
+}

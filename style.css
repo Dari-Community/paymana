@@ -38,7 +38,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Vazirmatn", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+  font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.9;
 }
@@ -206,7 +206,8 @@ h1 {
 
 .empty { margin: 22px 0 4px; padding: 16px; background: var(--tint); border-radius: var(--radius); text-align: center; color: var(--muted); }
 
-.actions { display: flex; justify-content: center; margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.actions .btn.ghost { margin-top: 0; }
 
 .btn {
   min-height: 46px;
@@ -226,6 +227,21 @@ h1 {
 }
 
 /* ---------- Settings & notes ---------- */
+.preset { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin-top: 14px; color: var(--heading); font-weight: 500; }
+.preset select {
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.preset select:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 40%, transparent); outline-offset: 1px; }
+.preset-src { font-size: .8rem; }
+.foot-links { margin-top: 6px; color: var(--muted); }
 .settings, .notes { margin-top: 22px; border-top: 1px solid var(--line); }
 .settings summary, .notes summary { padding: 14px 0; color: var(--heading); font-weight: 700; cursor: pointer; }
 .settings .hint { margin-top: 0; }
@@ -257,7 +273,7 @@ h1 {
 .notes ul { margin: 0; padding-inline-start: 22px; color: var(--muted); font-size: .94rem; }
 .notes li { margin-bottom: 8px; }
 
-.foot { padding: 8px 20px 48px; text-align: center; font-size: .88rem; }
+.foot { padding: 8px 20px calc(48px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: .88rem; }
 .foot a { color: var(--muted); }
 
 .toast {

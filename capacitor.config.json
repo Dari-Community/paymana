@@ -1,0 +1,19 @@
+{
+  "appId": "af.laal.paymana",
+  "appName": "پیمانه",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#F3F5FA"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 2500,
+      "backgroundColor": "#0F2557",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": { "backgroundColor": "#0F2557", "style": "DARK", "overlaysWebView": false }
+  }
+}
