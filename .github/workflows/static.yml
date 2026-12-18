@@ -19,10 +19,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Only the site goes to Pages (www/), not the Android project or the tests.
+      - name: Build the site
+        run: node scripts/build-web.mjs
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: www
 
   deploy:
     needs: build

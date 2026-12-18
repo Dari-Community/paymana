@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">پیمانه</string>
+    <string name="title_activity_main">پیمانه</string>
+    <string name="package_name">af.laal.paymana</string>
+    <string name="custom_url_scheme">af.laal.paymana</string>
+</resources>

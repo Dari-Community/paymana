@@ -151,3 +151,7 @@ temp/
 
 generated/
 artifacts/
+
+# Build output and dependencies
+node_modules/
+www/

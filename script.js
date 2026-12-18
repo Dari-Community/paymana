@@ -4,36 +4,14 @@
   'use strict';
 
   const STORE_KEY = 'dari-paymana:v1';
+  const APP_VERSION = '1.0.0';
+  // داخل اپ اندروید (Capacitor) فایل‌ها از خود گوشی باز می‌شود؛ نصب وب، service worker و راهنمای iOS لازم نیست.
+  const Cap = window.Capacitor;
+  const isNative = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
+  const plugin = name => (isNative && Cap.Plugins && Cap.Plugins[name]) || null;
 
-  // ---------- واحدها ----------
-  // هر واحد: [شناسه، ضریب نسبت به واحد پایه، نوع]  (m = امروزی، t = سنتی و قابل ویرایش)
-  // واحد پایه: وزن = کیلوگرام، زمین = متر مربع، طول = متر
-  // مقدارهای سنتی بر پایهٔ واحدهای کابل است (منبع: پژواک و ویکی‌پیدیا) و در ولایت‌ها فرق می‌کند.
-  const CATS = {
-    weight: {
-      base: 'kg',
-      units: [
-        ['g', 0.001, 'm'], ['kg', 1, 'm'], ['ton', 1000, 'm'],
-        ['nakhud', 0.000192, 't'], ['misqal', 0.004608, 't'], ['tola', 0.011664, 't'],
-        ['khurd', 0.1104, 't'], ['pao', 0.4416, 't'], ['charak', 1.7664, 't'],
-        ['man', 4.5, 't'], ['seer', 7.0656, 't'], ['kharwar', 565.248, 't']
-      ]
-    },
-    area: {
-      base: 'm2',
-      units: [
-        ['m2', 1, 'm'], ['ha', 10000, 'm'], ['acre', 4046.8564224, 'm'],
-        ['biswasa', 5, 't'], ['biswa', 100, 't'], ['jerib', 2000, 't']
-      ]
-    },
-    length: {
-      base: 'm',
-      units: [
-        ['cm', 0.01, 'm'], ['m', 1, 'm'], ['km', 1000, 'm'], ['inch', 0.0254, 'm'], ['foot', 0.3048, 'm'],
-        ['girah', 0.0665625, 't'], ['gazMimar', 0.838, 't'], ['gaz', 1.065, 't']
-      ]
-    }
-  };
+  // ---------- واحدها ---------- (units.js)
+  const { CATS, PRESETS, toNum } = window.PaymanaUnits;
 
   const DEFAULT_SEL = {
     weight: { value: '1', unit: 'seer' },
@@ -62,7 +40,7 @@
       stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
       title: 'پیمانه',
       pageTitle: 'پیمانه — تبدیل واحدهای محلی افغانستان',
-      desc: 'تبدیل واحدهای محلی افغانستان (سیر، من، خروار، جریب، بسوه، گز) به کیلوگرام، متر و هکتار؛ دری و پشتو.',
+      desc: 'تبدیل واحدهای محلی افغانستان (سیر، من، خروار، جریب، بسوه، گز) به کیلوگرام، متر و هکتار؛ فارسی و پشتو.',
       lead: 'واحدهای قدیمی افغانستان، مثل سیر، جریب و خروار را به واحدهای امروزی تبدیل کنید.',
       langAria: 'زبان',
       catWeight: 'وزن', catArea: 'زمین', catLength: 'طول',
@@ -74,6 +52,15 @@
       empty: 'یک مقدار بنویسید تا معادل‌ها نمایش داده شود.',
       copy: 'کاپی نتیجه',
       copied: 'کاپی شد',
+      share: 'اشتراک‌گذاری',
+      presetLabel: 'اندازه‌های ولایت',
+      presetCustom: 'اندازهٔ دلخواه',
+      presetSrc: 'منبع: ',
+      presetNote: 'فقط واحدهایی که منبع معتبر دارند تغییر می‌کنند؛ بقیه همان اندازهٔ کابل است.',
+      p_kabul: 'کابل', p_balkh: 'بلخ (مزار شریف)', p_herat: 'هرات', p_kandahar: 'قندهار',
+      p_nangarhar: 'ننگرهار (جلال‌آباد)', p_badakhshan: 'بدخشان', p_bamyan: 'بامیان',
+      privacy: 'حریم خصوصی',
+      version: 'نسخهٔ ',
       copyFooter: 'پیمانه — لعل کامیونیتی',
       setTitle: 'ارزش واحدها (قابل تغییر)',
       setHint: 'اندازهٔ سیر، من و جریب در هر ولایت کمی فرق می‌کند. اگر در منطقهٔ شما فرق دارد، عدد را اینجا تغییر دهید؛ فقط در همین دستگاه ذخیره می‌شود.',
@@ -127,6 +114,15 @@
       empty: 'یوه اندازه ولیکئ چې معادلونه وښودل شي.',
       copy: 'پایله کاپي کړئ',
       copied: 'کاپي شو',
+      share: 'شریکول',
+      presetLabel: 'د ولایت اندازې',
+      presetCustom: 'خپله اندازه',
+      presetSrc: 'سرچینه: ',
+      presetNote: 'یوازې هغه واحدونه بدلېږي چې معتبره سرچینه لري؛ نور د کابل اندازه ده.',
+      p_kabul: 'کابل', p_balkh: 'بلخ (مزار شریف)', p_herat: 'هرات', p_kandahar: 'کندهار',
+      p_nangarhar: 'ننګرهار (جلال‌آباد)', p_badakhshan: 'بدخشان', p_bamyan: 'بامیان',
+      privacy: 'محرمیت',
+      version: 'نسخه ',
       copyFooter: 'پیمانه — د لعل کمیونټي',
       setTitle: 'د واحدونو ارزښت (د بدلولو وړ)',
       setHint: 'د سیر، من او جریب اندازه په هر ولایت کې یو څه توپیر لري. که ستاسو په سیمه کې توپیر لري، شمېره دلته بدله کړئ؛ یوازې په همدې وسیله کې ساتل کېږي.',
@@ -155,7 +151,8 @@
     lang: 'fa',
     cat: 'weight',
     sel: JSON.parse(JSON.stringify(DEFAULT_SEL)),
-    over: { weight: {}, area: {}, length: {} }   // مقدارهای تغییرداده‌شدهٔ کاربر
+    over: { weight: {}, area: {}, length: {} },   // مقدارهای تغییرداده‌شدهٔ کاربر
+    preset: 'kabul'                               // ولایت انتخاب‌شده، یا custom
   };
   let lastCopy = '';
 
@@ -185,29 +182,10 @@
   // برای نوشتن در کادر ورودی: ارقام معمولی، بدون جداکننده
   const plain = new Intl.NumberFormat('en-US', { useGrouping: false, maximumSignificantDigits: 7 });
 
-  function toNum(v) {
-    if (v == null) return 0;
-    const s = String(v)
-      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
-      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
-      .replace(/٫/g, '.')
-      .replace(/[٬,،\s]/g, '');
-    const n = parseFloat(s);
-    return Number.isFinite(n) && n > 0 ? n : 0;
-  }
-
   // ---------- ضریب‌ها ----------
   const unitList = () => CATS[state.cat].units;
 
-  function factor(cat, id) {
-    const u = CATS[cat].units.find(x => x[0] === id);
-    if (!u) return 1;
-    if (u[2] === 't') {
-      const o = toNum(state.over[cat][id]);
-      if (o > 0) return o;
-    }
-    return u[1];
-  }
+  const factor = (cat, id) => window.PaymanaUnits.factor(cat, id, state.over[cat]);
 
   // ---------- نمایش ----------
   function renderSelect() {
@@ -248,9 +226,11 @@
       box.append(p);
       lastCopy = '';
       $('#copy').disabled = true;
+      $('#share').disabled = true;
       return;
     }
     $('#copy').disabled = false;
+    $('#share').disabled = false;
 
     const base = v * factor(cat, s.unit);
     const baseName = uName(CATS[cat].base);
@@ -321,6 +301,38 @@
     });
   }
 
+  // ---------- ولایت‌ها ----------
+  function renderPresets() {
+    const sel = $('#preset');
+    sel.textContent = '';
+    const ids = Object.keys(PRESETS).concat(state.preset === 'custom' ? ['custom'] : []);
+    ids.forEach(id => {
+      const o = document.createElement('option');
+      o.value = id;
+      o.textContent = id === 'custom' ? t('presetCustom') : t('p_' + id);
+      sel.append(o);
+    });
+    sel.value = state.preset;
+    const src = $('#preset-src');
+    const p = PRESETS[state.preset];
+    src.hidden = !p;
+    if (p) src.textContent = t('presetNote') + ' ' + t('presetSrc') + p.src;
+  }
+
+  function applyPreset(id) {
+    const p = PRESETS[id];
+    if (!p) return;
+    state.preset = id;
+    Object.keys(CATS).forEach(c => {
+      const vals = (p.values && p.values[c]) || {};
+      state.over[c] = {};
+      Object.keys(vals).forEach(u => { state.over[c][u] = String(vals[u]); });
+    });
+    renderPresets();
+    renderEdit();
+    renderResults();
+  }
+
   // ---------- زبان ----------
   function applyLang() {
     document.documentElement.lang = state.lang === 'ps' ? 'ps' : 'fa-AF';
@@ -342,8 +354,11 @@
     });
 
     renderSelect();
+    renderPresets();
     renderEdit();
     renderResults();
+    const ver = $('#app-version');
+    if (ver) ver.textContent = t('version') + APP_VERSION.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   }
 
   function setCat(cat, focus) {
@@ -364,7 +379,7 @@
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        lang: state.lang, cat: state.cat, sel: state.sel, over: state.over
+        lang: state.lang, cat: state.cat, sel: state.sel, over: state.over, preset: state.preset
       }));
     } catch (e) { /* ذخیره‌سازی در دسترس نیست؛ مشکلی نیست */ }
   }
@@ -376,6 +391,7 @@
       const d = JSON.parse(raw);
       if (d.lang === 'fa' || d.lang === 'ps') state.lang = d.lang;
       if (CATS[d.cat]) state.cat = d.cat;
+      if (d.preset === 'custom' || PRESETS[d.preset]) state.preset = d.preset;
       Object.keys(CATS).forEach(c => {
         const s = d.sel && d.sel[c];
         if (s && CATS[c].units.some(u => u[0] === s.unit)) {
@@ -418,6 +434,38 @@
       }
       toast(t('copied'));
     } catch (e) { /* کاپی ممکن نشد */ }
+  }
+
+  // ---------- اشتراک‌گذاری ----------
+  const canShare = () => !!plugin('Share') || typeof navigator.share === 'function';
+  async function share() {
+    if (!lastCopy) return;
+    const sh = plugin('Share');
+    try {
+      if (sh) await sh.share({ title: t('pageTitle'), text: lastCopy, dialogTitle: t('share') });
+      else await navigator.share({ title: t('pageTitle'), text: lastCopy });
+    } catch (e) { /* کاربر لغو کرد */ }
+  }
+
+  // ---------- اپ اندروید ----------
+  function initNative() {
+    document.documentElement.classList.add('native');
+    const sb = plugin('StatusBar');
+    if (sb) {
+      sb.setBackgroundColor({ color: '#0F2557' }).catch(() => {});
+      sb.setStyle({ style: 'DARK' }).catch(() => {});   // آیکن‌های روشن روی سرصفحهٔ لاجوردی
+    }
+    const app = plugin('App');
+    if (app) {
+      // دکمهٔ برگشت: اول پنجرهٔ باز یا بخش باز تنظیمات را ببند، بعد از اپ خارج شو.
+      app.addListener('backButton', () => {
+        const open = $('details[open]');
+        if (open) { open.open = false; return; }
+        app.exitApp();
+      });
+    }
+    const splash = plugin('SplashScreen');
+    if (splash) requestAnimationFrame(() => splash.hide().catch(() => {}));
   }
 
   // ---------- نصب (PWA) ----------
@@ -471,6 +519,7 @@
   }
 
   function initPWA() {
+    if (isNative) return;
     const btn = $('#install');
     if (!isStandalone()) btn.hidden = false;
     btn.addEventListener('click', install);
@@ -556,18 +605,26 @@
       const input = e.target.closest('input');
       if (!input) return;
       state.over[state.cat][input.dataset.unit] = input.value;
+      if (state.preset !== 'custom') { state.preset = 'custom'; renderPresets(); }
       renderResults();
       save();
     });
 
+    // بازگشت به اندازه‌های کابل برای همهٔ دسته‌ها
     $('#reset-values').addEventListener('click', () => {
-      state.over[state.cat] = {};
-      renderEdit();
-      renderResults();
+      applyPreset('kabul');
+      save();
+    });
+
+    $('#preset').addEventListener('change', e => {
+      applyPreset(e.target.value);
       save();
     });
 
     $('#copy').addEventListener('click', copy);
+    $('#share').addEventListener('click', share);
+    $('#share').hidden = !canShare();
+    if (isNative) initNative();
     initPWA();
 
     setCat(state.cat);
